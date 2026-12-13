@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ひとりごと</title>
+<meta name="theme-color" content="#1d2a3a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ひとりごと">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="app.css?v=10">
+</head>
+<body>
+<header>
+  <h1>ひとりごと</h1>
+  <button id="menu-btn" class="icon" aria-expanded="false" aria-controls="menu" title="書き出し・設定">☰</button>
+</header>
+
+<section id="menu" hidden>
+  <div class="row">
+    <span class="lbl">書き出し</span>
+    <button id="ex-txt">txt</button><button id="ex-srt">srt</button><button id="ex-json">json</button><button id="copy-all">全部コピー</button>
+  </div>
+  <div class="row">
+    <label class="lbl" for="set-listen">聞き取り方</label>
+    <select id="set-listen"><option value="safari">ブラウザの音声認識（おすすめ・速くて正確）</option><option value="base">端末の中の Whisper base（初回 76 MB・おすすめ）</option><option value="tiny">端末の中の Whisper tiny（初回 42 MB・速いが不正確）</option></select>
+  </div>
+  <div class="row">
+    <label><input type="checkbox" id="set-gpu"> 聞き取りに GPU を使う（使えれば速くなる見込み。使えなければ自動で CPU）</label>
+  </div>
+  <div class="row">
+    <label><input type="checkbox" id="set-translate"> 訳を付ける</label>
+  </div>
+  <div class="row" id="engine-row">
+    <label class="lbl" for="set-engine">訳し方</label>
+    <select id="set-engine"><option value="model">端末の中のモデル（初回 145 MB・文は外に出ない）</option><option value="google">Google 翻訳（落とさない・文を Google に送る・非公式）</option><option value="chrome">Chrome 内蔵の翻訳（PC の Chrome だけ）</option></select>
+  </div>
+  <div class="row small">
+    <span id="model-info"></span>
+    <button id="dl-models">両方向のモデルを落とす</button>
+  </div>
+  <div class="row">
+    <button id="clear" class="danger">残っている文を全部消す</button>
+  </div>
+  <p class="note">文は、この端末のこのブラウザの中にだけ残ります（Safari のタブとホーム画面のアプリでは、残る場所が別です）。音声は残しません。</p>
+</section>
+
+<div id="banner" hidden><span id="banner-text"></span><button id="banner-btn" hidden></button></div>
+
+<main>
+  <input id="search" type="search" placeholder="残っている文から探す" autocomplete="off">
+  <p id="count"></p>
+  <p id="empty">まだ何もありません。「聞き始める」を押して、思ったことをそのまま口に出してみてください。</p>
+  <ol id="list" aria-live="polite"></ol>
+  <button id="jump" hidden>↓ 最新へ</button>
+</main>
+
+<footer>
+  <div id="interim" aria-live="polite"></div>
+  <p id="status"></p>
+  <div class="controls">
+    <div class="langs" role="group" aria-label="話す言葉">
+      <button id="lang-ja" aria-pressed="true">日本語</button><button id="lang-en" aria-pressed="false">English</button>
+    </div>
+    <button id="toggle" aria-pressed="false"><span class="dot"></span><span class="label">聞き始める</span></button>
+  </div>
+</footer>
+
+<div id="toast" hidden></div>
+<script type="module" src="js/app.js?v=10"></script>
+</body>
+</html>
